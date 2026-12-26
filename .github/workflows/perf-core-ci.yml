@@ -208,7 +208,7 @@ jobs:
           if [ -z "$base" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
             base="$(git rev-parse HEAD^)"
           fi
-          git diff --name-only "$base" HEAD -- '*.rs' > "$RUNNER_TEMP/rust-files"
+          git diff --name-only --diff-filter=ACMR "$base" HEAD -- '*.rs' > "$RUNNER_TEMP/rust-files"
           if [ -s "$RUNNER_TEMP/rust-files" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
