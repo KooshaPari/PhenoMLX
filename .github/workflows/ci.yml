@@ -106,7 +106,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git diff --name-only HEAD^ HEAD -- '*.rs' > "$RUNNER_TEMP/rust-files"
+          git diff --name-only --diff-filter=ACMR HEAD^ HEAD -- '*.rs' > "$RUNNER_TEMP/rust-files"
           if [ -s "$RUNNER_TEMP/rust-files" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
