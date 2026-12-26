@@ -432,9 +432,7 @@ mod tests {
         );
         let mut logits = vec![0.0_f32; 16];
         logits[5] = 10.0;
-        let r = e
-            .verify_only(&logits, &[5_u32, 5, 5], &[1.0; 16])
-            .unwrap();
+        let r = e.verify_only(&logits, &[5_u32, 5, 5], &[1.0; 16]).unwrap();
         assert_eq!(r.accepted_prefix.len(), 3);
     }
 
