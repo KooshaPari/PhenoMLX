@@ -233,8 +233,7 @@ mod tests {
                 }
             }
         }
-        for t in 0..9 {
-            let (e, s) = stage.token_to_expert_slot[t];
+        for (t, &(e, s)) in stage.token_to_expert_slot.iter().enumerate().take(9) {
             if e == DROPPED {
                 assert_eq!(s, DROPPED);
                 assert!(plan.dropped.contains(&t));
@@ -296,7 +295,7 @@ mod tests {
             KernelError::BadBufferLength { what: "out", .. }
         ));
         let mut bad_stage = stage.clone();
-        if let Some(b) = bad_stage.per_expert_blocks.get_mut(0) {
+        if let Some(b) = bad_stage.per_expert_blocks.first_mut() {
             if !b.is_empty() {
                 b.push(0.0);
             }
