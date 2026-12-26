@@ -424,6 +424,19 @@ mod tests {
     }
 
     #[test]
+    fn verify_only_is_deterministic() {
+        let e = SpecDecodeEngine::new(
+            SpecDecodeConfig::default(),
+            Box::new(ConstantTarget(5)),
+            None,
+        );
+        let mut logits = vec![0.0_f32; 16];
+        logits[5] = 10.0;
+        let r = e.verify_only(&logits, &[5_u32, 5, 5], &[1.0; 16]).unwrap();
+        assert_eq!(r.accepted_prefix.len(), 3);
+    }
+
+    #[test]
     fn state_initially_zero() {
         let e = SpecDecodeEngine::new(
             SpecDecodeConfig::default(),
